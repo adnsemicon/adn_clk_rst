@@ -104,7 +104,7 @@ module adn_clk_rst_delay_generator_tb;
   task automatic check_enable_o(input string test_name, input bit expected);
     bit pass;
     pass = (enable_o === expected);
-    note_case(pass);
+    `NOTE_CASE(pass)
     if (pass) $display("PASS: %s enable_o=%0b as expected", test_name, enable_o);
     else
       $display("FAIL: %s expected enable_o=%0b, got %0b", test_name, expected, enable_o);

@@ -234,11 +234,11 @@ module adn_clk_rst_clk_div_tb;
 
         if (arst_n) begin
           if (clk_o !== ref_clk_o) begin
-            note_case(0);
+            `NOTE_CASE(0)
             $display("[%s] FAIL [%0t] clk_o mismatch: exp=%b got=%b (ref_counter=%0d div_i=%0d)",
                       test_name, $realtime, ref_clk_o, clk_o, ref_counter_q, div_i);
           end else begin
-            note_case(1);
+            `NOTE_CASE(1)
           end
           toggle_check_count <= toggle_check_count + 1;
         end
@@ -293,11 +293,11 @@ module adn_clk_rst_clk_div_tb;
     end
     duty_pct = 100.0 * (high_time_accum / total);
     if ((duty_pct < (50.0 - DUTY_TOL_PCT)) || (duty_pct > (50.0 + DUTY_TOL_PCT))) begin
-      note_case(0);
+      `NOTE_CASE(0)
       $display("[%s] FAIL [%0t] duty-cycle out of tolerance for div_i=%0d: %0.2f%% (expected ~50%%)",
                 test_name, $realtime, div_val, duty_pct);
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
       $display("[%s] INFO [%0t] duty-cycle OK for div_i=%0d: %0.2f%%", test_name, $realtime, div_val, duty_pct);
     end
   endtask
@@ -310,11 +310,11 @@ module adn_clk_rst_clk_div_tb;
       return;
     end
     if (min_pulse_width < half_period_ns) begin
-      note_case(0);
+      `NOTE_CASE(0)
       $display("[%s] FAIL [%0t] runt pulse detected on clk_o: width=%0.2fns < half-period=%0.2fns",
                 test_name, $realtime, min_pulse_width, half_period_ns);
     end else begin
-      note_case(1);
+      `NOTE_CASE(1)
       $display("[%s] INFO [%0t] no runt pulses detected, min width=%0.2fns", test_name, $realtime, min_pulse_width);
     end
   endtask

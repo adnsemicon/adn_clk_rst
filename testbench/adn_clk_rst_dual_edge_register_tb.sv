@@ -103,9 +103,9 @@ module adn_clk_rst_dual_edge_register_tb;
     #1ns;
 
     if (data_o == '0)
-      note_case(1);
+      `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       if (debug)
         $display("[%0t] FAIL: Reset data_o=%h expected=00",
                  $time, data_o);
@@ -121,9 +121,9 @@ module adn_clk_rst_dual_edge_register_tb;
     #1ns;
 
     if (data_o == expected)
-      note_case(1);
+      `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       if (debug)
         $display("[%0t] FAIL: data_o=%h expected=%h",
                  $time, data_o, expected);
@@ -156,9 +156,9 @@ module adn_clk_rst_dual_edge_register_tb;
     #1ns;
 
     if (data_o == 8'h00)
-      note_case(1);
+      `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       if (debug)
         $display("[%0t] FAIL: TC_001 reset data_o=%h expected=00",
                  $time, data_o);
@@ -169,9 +169,9 @@ module adn_clk_rst_dual_edge_register_tb;
     #1ns;
 
     if (data_o == 8'h00)
-      note_case(1);
+      `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       if (debug)
         $display("[%0t] FAIL: TC_001 output changed during reset data_o=%h",
                  $time, data_o);
@@ -181,9 +181,9 @@ module adn_clk_rst_dual_edge_register_tb;
     #1ns;
 
     if (data_o == 8'h00)
-      note_case(1);
+      `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       if (debug)
         $display("[%0t] FAIL: TC_001 output changed on reset release data_o=%h",
                  $time, data_o);
@@ -357,9 +357,9 @@ module adn_clk_rst_dual_edge_register_tb;
     #1ns;
 
     if (data_o == 8'h00)
-      note_case(1);
+      `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       if (debug)
         $display("[%0t] FAIL: TC_009 async reset data_o=%h expected=00",
                  $time, data_o);
@@ -369,9 +369,9 @@ module adn_clk_rst_dual_edge_register_tb;
     #1ns;
 
     if (data_o == 8'h00)
-      note_case(1);
+      `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       if (debug)
         $display("[%0t] FAIL: TC_009 reset held data_o=%h expected=00",
                  $time, data_o);
@@ -395,9 +395,9 @@ module adn_clk_rst_dual_edge_register_tb;
     #1ns;
 
     if (data_o == 8'h00)
-      note_case(1);
+      `NOTE_CASE(1)
     else begin
-      note_case(0);
+      `NOTE_CASE(0)
       if (debug)
         $display("[%0t] FAIL: TC_010 reset data_o=%h expected=00",
                  $time, data_o);
@@ -506,9 +506,9 @@ module adn_clk_rst_dual_edge_register_tb;
       @(posedge clk_i);
 
       if (data_o == expected_data)
-        note_case(1);
+        `NOTE_CASE(1)
       else begin
-        note_case(0);
+        `NOTE_CASE(0)
         if (debug)
           $display("[%0t] FAIL: TC_013 POS[%0d] en=%0b data_i=%h data_o=%h expected=%h",
                    $time, i, en_i, data_i, data_o, expected_data);
@@ -523,9 +523,9 @@ module adn_clk_rst_dual_edge_register_tb;
       @(negedge clk_i);
 
       if (data_o == expected_data)
-        note_case(1);
+        `NOTE_CASE(1)
       else begin
-        note_case(0);
+        `NOTE_CASE(0)
         if (debug)
           $display("[%0t] FAIL: TC_013 NEG[%0d] en=%0b data_i=%h data_o=%h expected=%h",
                    $time, i, en_i, data_i, data_o, expected_data);

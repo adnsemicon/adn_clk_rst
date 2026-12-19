@@ -275,7 +275,7 @@ module adn_clk_rst_clk_mux_tb;
             clk_o
         );
 
-        note_case(1'b1);
+        `NOTE_CASE(1'b1)
       end else begin
         $display(
             "FAIL: %-45s | clk_o=%b",
@@ -283,7 +283,7 @@ module adn_clk_rst_clk_mux_tb;
             clk_o
         );
 
-        note_case(1'b0);
+        `NOTE_CASE(1'b0)
       end
     end
 
@@ -319,7 +319,7 @@ module adn_clk_rst_clk_mux_tb;
             case_name
         );
 
-        note_case(1'b1);
+        `NOTE_CASE(1'b1)
       end else begin
         $display(
             "FAIL: %-45s | clk1 tracking errors=%0d",
@@ -327,7 +327,7 @@ module adn_clk_rst_clk_mux_tb;
             errors
         );
 
-        note_case(1'b0);
+        `NOTE_CASE(1'b0)
       end
     end
 
@@ -363,7 +363,7 @@ module adn_clk_rst_clk_mux_tb;
             case_name
         );
 
-        note_case(1'b1);
+        `NOTE_CASE(1'b1)
       end else begin
         $display(
             "FAIL: %-45s | clk2 tracking errors=%0d",
@@ -371,7 +371,7 @@ module adn_clk_rst_clk_mux_tb;
             errors
         );
 
-        note_case(1'b0);
+        `NOTE_CASE(1'b0)
       end
     end
 
@@ -432,7 +432,7 @@ module adn_clk_rst_clk_mux_tb;
             case_name
         );
 
-        note_case(1'b1);
+        `NOTE_CASE(1'b1)
       end else begin
         $display(
             "FAIL: %-45s | runt HIGH pulses=%0d",
@@ -440,7 +440,7 @@ module adn_clk_rst_clk_mux_tb;
             high_pulse_errors
         );
 
-        note_case(1'b0);
+        `NOTE_CASE(1'b0)
       end
     end
 
@@ -466,14 +466,14 @@ module adn_clk_rst_clk_mux_tb;
           clk_o
       );
 
-      note_case(1'b1);
+      `NOTE_CASE(1'b1)
     end else begin
       $display(
           "FAIL: TEST 1.1: output not disabled during reset | clk_o=%b",
           clk_o
       );
 
-      note_case(1'b0);
+      `NOTE_CASE(1'b0)
     end
 
     arst_ni = 1'b1;
@@ -768,14 +768,14 @@ module adn_clk_rst_clk_mux_tb;
 
     if (errors == 0) begin
       $display("PASS: TEST 10: source tracking");
-      note_case(1'b1);
+      `NOTE_CASE(1'b1)
     end else begin
       $display(
           "FAIL: TEST 10: source tracking errors=%0d",
           errors
       );
 
-      note_case(1'b0);
+      `NOTE_CASE(1'b0)
     end
 
   endtask
@@ -811,14 +811,14 @@ module adn_clk_rst_clk_mux_tb;
           "PASS: TEST 11.2: output disabled by reset"
       );
 
-      note_case(1'b1);
+      `NOTE_CASE(1'b1)
     end else begin
       $display(
           "FAIL: TEST 11.2: output still active during reset | clk_o=%b",
           clk_o
       );
 
-      note_case(1'b0);
+      `NOTE_CASE(1'b0)
     end
 
     // Release reset and select CLK2.
