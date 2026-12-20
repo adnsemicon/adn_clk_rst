@@ -585,7 +585,7 @@ module adn_clk_rst_dual_edge_register_tb;
 
   initial begin
 
-    case (`TEST_NAME)
+    case (`TEST)
 
       "TC_001":
         tc_001_async_reset();
@@ -643,7 +643,7 @@ module adn_clk_rst_dual_edge_register_tb;
       end
 
       default:
-        $fatal(1, "\033[1;31mUNKNOWN TEST NAME: %s\033[0m", `TEST_NAME);
+        $fatal(1, "\033[1;31mUNKNOWN TEST NAME: %s\033[0m", `TEST);
 
     endcase
 

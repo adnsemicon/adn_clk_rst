@@ -201,7 +201,7 @@ module adn_clk_rst_delay_generator_tb;
   initial begin  // main initial
     apply_reset();
  
-    case (`TEST_NAME)
+    case (`TEST)
       "TC_001": begin
         reset_test();
       end
@@ -237,7 +237,7 @@ module adn_clk_rst_delay_generator_tb;
       end
  
       default: begin
-        $display("\033[1;31mError: Unknown test case '%s'\033[0m", `TEST_NAME);
+        $display("\033[1;31mError: Unknown test case '%s'\033[0m", `TEST);
       end
  
     endcase

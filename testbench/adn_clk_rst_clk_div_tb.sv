@@ -231,7 +231,7 @@ module adn_clk_rst_clk_div_tb;
           if (clk_o !== ref_clk_o) begin
             `NOTE_CASE(0)
             $display("[%s] FAIL [%0t] clk_o mismatch: exp=%b got=%b (ref_counter=%0d div_i=%0d)",
-                      `TEST_NAME, $realtime, ref_clk_o, clk_o, ref_counter_q, div_i);
+                      `TEST, $realtime, ref_clk_o, clk_o, ref_counter_q, div_i);
           end else begin
             `NOTE_CASE(1)
           end
@@ -283,17 +283,17 @@ module adn_clk_rst_clk_div_tb;
     automatic real total = high_time_accum + low_time_accum;
     automatic real duty_pct;
     if (total <= 0.0 || edge_count < 4) begin
-      $display("[%s] INFO [%0t] duty-cycle: insufficient edges captured for div_i=%0d", `TEST_NAME, $realtime, div_val);
+      $display("[%s] INFO [%0t] duty-cycle: insufficient edges captured for div_i=%0d", `TEST, $realtime, div_val);
       return;
     end
     duty_pct = 100.0 * (high_time_accum / total);
     if ((duty_pct < (50.0 - DUTY_TOL_PCT)) || (duty_pct > (50.0 + DUTY_TOL_PCT))) begin
       `NOTE_CASE(0)
       $display("[%s] FAIL [%0t] duty-cycle out of tolerance for div_i=%0d: %0.2f%% (expected ~50%%)",
-                `TEST_NAME, $realtime, div_val, duty_pct);
+                `TEST, $realtime, div_val, duty_pct);
     end else begin
       `NOTE_CASE(1)
-      $display("[%s] INFO [%0t] duty-cycle OK for div_i=%0d: %0.2f%%", `TEST_NAME, $realtime, div_val, duty_pct);
+      $display("[%s] INFO [%0t] duty-cycle OK for div_i=%0d: %0.2f%%", `TEST, $realtime, div_val, duty_pct);
     end
   endtask
 
@@ -301,16 +301,16 @@ module adn_clk_rst_clk_div_tb;
   task automatic report_min_pulse();
     automatic real half_period_ns = real'(CLKPeriod) / 2.0;
     if (edge_count < 2) begin
-      $display("[%s] INFO [%0t] glitch-check: insufficient edges captured", `TEST_NAME, $realtime);
+      $display("[%s] INFO [%0t] glitch-check: insufficient edges captured", `TEST, $realtime);
       return;
     end
     if (min_pulse_width < half_period_ns) begin
       `NOTE_CASE(0)
       $display("[%s] FAIL [%0t] runt pulse detected on clk_o: width=%0.2fns < half-period=%0.2fns",
-                `TEST_NAME, $realtime, min_pulse_width, half_period_ns);
+                `TEST, $realtime, min_pulse_width, half_period_ns);
     end else begin
       `NOTE_CASE(1)
-      $display("[%s] INFO [%0t] no runt pulses detected, min width=%0.2fns", `TEST_NAME, $realtime, min_pulse_width);
+      $display("[%s] INFO [%0t] no runt pulses detected, min width=%0.2fns", `TEST, $realtime, min_pulse_width);
     end
   endtask
 
@@ -516,7 +516,7 @@ module adn_clk_rst_clk_div_tb;
 
     start_clock();
 
-    case (`TEST_NAME)
+    case (`TEST)
       "TC_RST_01":                  run_tc_rst_01();
       "TC_RST_02":                  run_tc_rst_02();
       "TC_RST_03":                  run_tc_rst_03();
@@ -536,13 +536,13 @@ module adn_clk_rst_clk_div_tb;
       "TC_ALL":                     run_tc_all();
 
       default: begin
-        $fatal(1, "Unrecognized `TEST_NAME '%s'", `TEST_NAME);
+        $fatal(1, "Unrecognized `TEST '%s'", `TEST);
       end
     endcase
 
     #100ns;
     $display("[%s] SUMMARY: clk_o_checks=%0d div_changes=%0d",
-              `TEST_NAME, toggle_check_count, div_change_count);
+              `TEST, toggle_check_count, div_change_count);
     // Finish simulation
     $finish;
   end

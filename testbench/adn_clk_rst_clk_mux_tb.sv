@@ -851,7 +851,7 @@ module adn_clk_rst_clk_mux_tb;
     $display("============================================================");
 
     // Execute the requested test case.
-    case (`TEST_NAME)
+    case (`TEST)
 
       "TC_001", "reset_idle":
         test_1_reset_idle();
