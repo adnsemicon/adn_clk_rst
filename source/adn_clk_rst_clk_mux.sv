@@ -16,7 +16,7 @@ This module is intended for systems requiring dynamic clock switching, such as:
 
 Author : Md Sakhawat Hossain Sabbir (sabbirone939@gmail.com)
 This file is part of adnsemicon/adn_clk_rst
-Copyright (c) 2026 ADN Semiconductors
+Copyright (c) 2027 ADN Semiconductors
 Licensed under the MIT License
 See LICENSE file in the project root for full license information
 
